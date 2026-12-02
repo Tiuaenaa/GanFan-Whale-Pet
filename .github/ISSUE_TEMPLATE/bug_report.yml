@@ -1,0 +1,62 @@
+name: Bug report
+description: 桌宠不显示、余额不对、DSH 联动失效等问题
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先确认版本和 Windows 版本。**不要粘贴 API Key、`.credentials.yaml`、会话内容或完整日志里的私人路径。**
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 菜单底部版本或安装包文件名
+      placeholder: "0.4.2"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 系统
+      placeholder: "Windows 11 23H2 / Windows 10 22H2"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 启动桌宠
+        2. 右键鲸鱼 → ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: dropdown
+    id: dsh
+    attributes:
+      label: 是否安装并运行 DSH
+      options:
+        - 已安装，DSH 正在运行
+        - 已安装，但 DSH 没运行
+        - 没安装 DSH
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志 / 截图（可选）
+      description: 日志在 `%APPDATA%\DSH-Whale-Pet\logs\main.log`；发送前请删掉路径、会话名、余额等信息。
+      render: text
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已确认内容里没有 API Key、账号或会话隐私
+          required: true

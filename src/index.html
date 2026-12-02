@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>干饭 · DeepSeek 鲸鱼桌宠</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent !important;
+      /* Keep the default hit-testable: the widget's settings cards / modals
+         (they do not set pointer-events themselves) rely on inheritance.  The
+         OS-level click-through decision is made by overlay.js, not by CSS. */
+      pointer-events: auto;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #root {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* DSH composer marker: the widget only mounts when it can see a composer.
+       It is never displayed; it exists so the unchanged widget front-end starts. */
+    .deskpet-composer {
+      position: fixed;
+      left: -10000px;
+      top: -10000px;
+      width: 8px;
+      height: 8px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* Keep the bubble copy a little inside the speech-bubble outline.  Do NOT
+       override transform here: the widget counter-mirrors .dshwv-text with
+       scaleX(-1) when the pet is flipped left; an !important transform would
+       mirror the text too.  zoom shrinks it without touching transform. */
+    .dshwv-text {
+      zoom: 0.93;
+    }
+    /* Align the peak/valley status badge ("峰"/"谷") with the countdown text:
+       the small badge baseline sits a few px lower, so lift just the badge. */
+    .dshwv-trowline .dshwv-bgrgb {
+      position: relative;
+      top: -3px;
+    }
+    /* Lift the whole peak/valley line a little so it doesn't sit as low in the
+       bubble; relative positioning shifts the visual without re-centering the
+       bubble's text layout (a transform gets compensated by flex centering). */
+    .dshwv-trowline {
+      position: relative;
+      top: -2px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="deskpet-composer" data-composer-input="true" role="textbox"
+         aria-multiline="true" contenteditable="false"></div>
+  </div>
+  <script src="/branding.js"></script>
+  <script src="/deskpet-overlay.js"></script>
+  <script>
+    (function () {
+      var brand = (window.__PET_BRAND__ && window.__PET_BRAND__.name) || '干饭'
+      var FROM = 'DeepSeek 余额'
+      var TO = brand + '余额'
+      document.title = brand + ' · DeepSeek 鲸鱼桌宠'
+      function fixText(node) {
+        if (!node || !node.nodeValue || node.nodeValue.indexOf(FROM) < 0) return
+        node.nodeValue = node.nodeValue.split(FROM).join(TO)
+      }
+      function walk(root) {
+        if (!root) return
+        if (root.nodeType === 3) { fixText(root); return }
+        if (root.nodeType !== 1) return
+        var tag = root.tagName
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return
+        for (var n = root.firstChild; n; n = n.nextSibling) walk(n)
+      }
+      walk(document.body)
+      var obs = new MutationObserver(function (records) {
+        for (var i = 0; i < records.length; i++) {
+          var r = records[i]
+          if (r.type === 'characterData') fixText(r.target)
+          else for (var j = 0; j < r.addedNodes.length; j++) walk(r.addedNodes[j])
+        }
+      })
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true })
+    })()
+  </script>
+</body>
+</html>

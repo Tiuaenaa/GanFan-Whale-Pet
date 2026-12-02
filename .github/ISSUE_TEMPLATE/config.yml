@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 上游挂件问题
+    url: https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget/issues
+    about: 余额、记账、气泡、音效等通用功能，优先提给上游。

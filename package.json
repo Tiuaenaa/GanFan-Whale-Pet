@@ -1,0 +1,88 @@
+{
+  "name": "ganfan-whale-pet",
+  "productName": "GanFan Whale Pet",
+  "version": "0.4.2",
+  "description": "干饭 · DeepSeek 鲸鱼桌宠：Windows 透明置顶桌面小鲸鱼，余额 / 今日已用 / 每轮消耗，支持 DSH 本地会话联动",
+  "main": "src/main.cjs",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "GanFan Whale Pet contributors",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "deepseek",
+    "desktop-pet",
+    "electron",
+    "dsh",
+    "whale"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "start:test": "node scripts/start-test.mjs",
+    "screenshot": "node scripts/capture-screenshot.mjs",
+    "test": "node --test test/dsh-homes.test.mjs test/host-smoke.test.mjs",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "clean:audio": "node scripts/strip-audio-metadata.mjs",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win",
+    "dist:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "fzstd": "^0.1.1"
+  },
+  "devDependencies": {
+    "electron": "34.5.8",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dev.ganfan.whalepet",
+    "productName": "GanFan Whale Pet",
+    "copyright": "Copyright © 2026 GanFan Whale Pet contributors",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "src/build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "licenses/**/*",
+      "docs/ASSETS.md"
+    ],
+    "asar": true,
+    "publish": null,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "干饭·鲸鱼桌宠",
+      "artifactName": "GanFan-Whale-Pet-${version}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "GanFan-Whale-Pet-${version}-Portable.${ext}"
+    }
+  }
+}
