@@ -6,11 +6,11 @@
 ![Electron](https://img.shields.io/badge/Electron-34.5.8-47848F)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+一句话转人工：把网页版的小鲸鱼挂件做成了独立的 Electron 桌面应用。该有的功能都有，已修复bug有多显示屏显示等
 一只常驻桌面的透明小鲸鱼：实时看 **DeepSeek 余额**、**今日已用** 和 **每轮花费**，能拖、能点、会说话。独立 Electron 应用，不依赖浏览器；装了 DSH（DeepSeek Harness）时还会读取本机会话日志，把每轮消耗、提问 / 授权提醒和对话名接进来。
 
 默认名字叫「干饭」。想换名字只改 [`src/branding.js`](src/branding.js) 一行即可；`repo` 已指向本仓库，关于面板的「仓库 / 更新日志」会跟过去。
 
-> 非官方项目，与 DeepSeek 官方无关。不上传数据、不内置任何 API Key。
 
 ![桌宠与余额气泡](docs/screenshot.png)
 
